@@ -1,11 +1,13 @@
-# Getting Started
+# Create React App Laravel
+
+## Getting Started
 
 In your Laravel folder:
 
 ```
 npx create-react-app . --scripts-version laravel-react-scripts
 ```
-# FAQ
+## FAQ
 
 **Can I add a React app in an existing Laravel project?**  
 Yes you can. But know this:  
