@@ -8,10 +8,8 @@ A [Laravel 6](https://laravel.com/docs/6.x/) project, preferably pristine.
 
 In your Laravel folder:
 
-~`npx create-react-app . --scripts-version laravel-react-scripts`~
-
 ```
-npx create-react-app-laravel
+npx create-react-app-laravel . --scripts-version react-scripts-laravel --template laravel
 ```
 ## FAQ
 
