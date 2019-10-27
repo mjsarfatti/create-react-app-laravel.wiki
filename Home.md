@@ -1,11 +1,17 @@
 # Create React App Laravel
 
+## Requirements
+
+A [Laravel 6](https://laravel.com/docs/6.x/) project, preferably pristine.
+
 ## Getting Started
 
 In your Laravel folder:
 
+~`npx create-react-app . --scripts-version laravel-react-scripts`~
+
 ```
-npx create-react-app . --scripts-version laravel-react-scripts
+npx create-react-app-laravel
 ```
 ## FAQ
 
