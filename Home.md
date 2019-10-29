@@ -28,16 +28,57 @@ yarn build
 
 4. Happy hacking!
 
-## How Create React App Laravel Functions
+## How Create React App Laravel works
 
 **TL;DR** Except for the _installation instructions_ and the _build process_ (see note below), everything else works exactly the same as in Create React App. `yarn start` will open http://localhost:3000/ in a browser tab, `yarn build` will build the app, etc.  
 You can refer to the official [docs](https://create-react-app.dev/) for all your needs. 
 
-The React app resides in the folder `resources/react-app`. Inside you will find the usual two folders `public` and `src`. Just like in CRA, `src` contains your JS, (S)CSS and image source files, while `public` holds all other static assets you want to reference directly. Here we have a first **gotcha**: the folder `resources/react-app/public` is sourced by `yarn build`, and then copied into Laravel's `public` folder. This is the reason why when you install Create React App Laravel for the first time you will find a `.htaccess` and `index.php` file in CRAL's public folder.
+### Folder structure
+
+**[L]** denotes a Laravel-made folder or file
+**[R]** denotes a Create React App Laravel-made folder or file
+
+```
+app [L]
+bootstrap [L]
+config [L]
+database [L]
+node_modules [R]
+public [L/R] // created by Laravel, it's now the 'build' folder of CRAL
+resources
+  |- js [L] // safe to delete if not used
+  |- lang [L]
+  |- react-app [R] // this is where your React app resides
+       |- public [R]
+       |- src [R]
+  |- sass [L] // safe to delete if not used
+  |- views [L+R]
+       |- app.blade.php [R]
+       |- ... [L]
+routes [L]
+storage [L]
+tests [L]
+vendor [L]
+.gitignore [L+R] // CRAL will append certain rules to your existing .gitignore file
+artisan [L]
+composer.json [L]
+composer.lock [L]
+package.json [R]
+phpunit.xml [L]
+README.md [R]
+README.old.md [L] // CRAL backups your eventually existing README here
+server.php [L]
+webpack.mix.js [L]
+yarn.lock [R]
+```
+
+### Explanation
+
+The React app resides in the folder `resources/react-app`. Inside you will find the usual two folders `public` and `src`. Just like in CRA, `src` contains your JS, (S)CSS and image source files, while `public` holds all other static assets you want to reference directly. Here we have a **gotcha**: the folder `resources/react-app/public` is sourced by `yarn build`, and then copied into Laravel's `public` folder. This is the reason why when you install Create React App Laravel for the first time you will find a `.htaccess` and `index.php` file in CRAL's public folder.
 
 Another way of seeing it is to think of Laravel's `public` folder as the location that would have been Create React App's `build` folder.
 
-Running `yarn build`, as we said, builds the React app and copies everything from `resources/react-app/public` to `public`. But with one exception: the `index.html` file. Even though the extension is `.html` you should treat it as a _blade PHP_ file. Once the `<style>` and `<script>` tags are injected into `index.html` this file is moved to `resources/views/app.blade.php` and served directly by Laravel.
+There is only one exception to this: the `resources/react-app/public/index.html` file. Even though the extension is `.html` you should treat it as a _blade PHP_ file. Once the `<style>` and `<script>` tags are injected into `index.html` this file is renamed and moved to `resources/views/app.blade.php`.
 
 **⚠️ PLEASE NOTE ⚠️**
 
